@@ -9,6 +9,17 @@ A ideia é ser um **pacote compartilhado**: todo mundo instala o mesmo `loadout.
 >
 > As skins customizadas só aparecem **para quem também tem o mod instalado**. Os outros jogadores veem a skin normal.
 
+> ## 🛑 Alerta do Riot Vanguard (novembro de 2026)
+> O Vanguard pode mostrar: *"We've detected that the following software is interrupting the game regularly, consider disabling it to improve performance: ...\cslol-manager\cslol-tools\cslol-dll.dll"*. Esse `cslol-dll.dll` é a DLL que o CS LOL Manager injeta no jogo para carregar as skins. **O Vanguard está identificando e bloqueando essa DLL.**
+>
+> O que as fontes oficiais dizem (consultado em 27/11/2026):
+> - **Os desenvolvedores do cslol/LTK Manager** ([discussão #1101](https://github.com/orgs/LeagueToolkit/discussions/1101), 25/11/2026): uma atualização do Vanguard (`1.19.3.22`/`1.19.3.23`), liberada aos poucos, passou a bloquear a injeção da DLL do patcher. Os mods pararam de funcionar para quem recebeu a atualização. **Ainda não há correção**, e eles mesmos acham improvável que a solução que estão testando funcione. Ver também a [issue #1100 do ltk-manager](https://github.com/LeagueToolkit/ltk-manager/issues/1100).
+> - **Versão:** a instalada (`2026-04-15-23f2308`) é a [mais recente do cslol-manager](https://github.com/LeagueToolkit/cslol-manager/releases), que está em **modo de manutenção**; o desenvolvimento passou para o [LTK Manager](https://github.com/LeagueToolkit/ltk-manager), que também é afetado pelo bloqueio. Não existe versão com correção oficial.
+> - **Riot** ([Game Memory Access Removed for Third Party Apps](https://support.riotgames.com/en-us/riot/performance/game-memory-access-removed-for-third-party-apps), 29/09/2026): desde 06/10/2026 o acesso à memória do jogo é bloqueado para apps de terceiros desconhecidos, incluindo *"trackers, overlays, or mods"*. Segundo a Riot, o bloqueio *"does not result in bans by itself"*. Ou seja, só o bloqueio não gera banimento, mas isso **não** quer dizer que mods de skin sejam permitidos: continuam fora dos Termos de Serviço.
+> - **Sobre banimento**, um colaborador do cslol: *"everything is banable if riot feels like it"* ([issue #51](https://github.com/LeagueToolkit/cslol-manager/issues/51)). Nenhuma fonte oficial garante que seja seguro.
+>
+> **Recomendação:** se o Vanguard mostrar esse alerta, **pare de usar** (feche o CustomSkin/CS LOL Manager) até os desenvolvedores publicarem uma correção oficial na [discussão #1101](https://github.com/orgs/LeagueToolkit/discussions/1101). **Não** tente esconder, renomear ou contornar a DLL ou o Vanguard: isso é burlar o anti-cheat e aumenta muito o risco para a conta.
+
 ---
 
 ## Instalação rápida (sem baixar nada antes)

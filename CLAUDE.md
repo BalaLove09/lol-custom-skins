@@ -43,6 +43,10 @@ Pacote compartilhado de skins customizadas (feitas pela comunidade, não oficiai
 - `install.ps1` (`New-DesktopShortcut`) cria/corrige `CustomSkin for LoL.lnk` na Área de Trabalho (`[Environment]::GetFolderPath('Desktop')`) apontando para `cslol-manager.exe`. "CustomSkin for LoL" é o título da janela do CS LOL Manager.
 - Erro "Acquire lock" = já existe outra instância aberta (lockfile em `cslol-manager\`). Fechar a duplicada.
 
+## Vanguard (nov/2026)
+- Atualização do Vanguard 1.19.3.22/23 bloqueia a injeção da `cslol-dll.dll` (alerta "software is interrupting the game regularly"). Sem correção oficial em 27/11/2026: https://github.com/orgs/LeagueToolkit/discussions/1101
+- Nunca esconder, renomear ou contornar a DLL ou o Vanguard. Recomendar parar de usar até haver correção oficial. Conferir a discussão e as releases antes de dizer que voltou a funcionar.
+
 ## Regras
 - Nunca editar arquivos dentro de `cslol-manager/` além de `installed/`, `profiles/`, `current.profile` e `leaguePath` no `config.ini`.
 - O CS LOL Manager precisa estar fechado ao mudar perfil (o script fecha sozinho).
