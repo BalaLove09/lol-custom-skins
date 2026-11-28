@@ -1,0 +1,15 @@
+{
+    "nome":  "Blastoise Tristana",
+    "campeao":  "Tristana",
+    "tipo":  "campeao",
+    "tema":  "Pokémon",
+    "autor":  "Nyht",
+    "link":  "https://runeforge.dev/mods/blastoise-tristana",
+    "download":  null,
+    "licenca":  "CC-BY-NC-4.0",
+    "runeforge":  {
+                      "modId":  "85b1bb36-922e-45f4-85b8-c130a6189eb9",
+                      "releaseId":  "ba3424d6-d55f-4f20-94ae-52a9d3446e25",
+                      "versao":  "1.0.7"
+                  }
+}

@@ -1,4 +1,250 @@
 {
-  "_comentario": "Skins ativas do grupo. 'pasta' = nome da subpasta em skins/. Só UMA skin por campeão.",
-  "skins": []
+    "_comentario":  "Skins ativas do grupo. \u0027pasta\u0027 = nome da subpasta em skins/. Só UMA skin por campeão (mods sem campeão, como som e pets, não contam).",
+    "skins":  [
+                  {
+                      "campeao":  "Ezreal",
+                      "skin":  "Naruto",
+                      "pasta":  "Ezreal - Naruto",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Kayn",
+                      "skin":  "Sasuke",
+                      "pasta":  "Kayn - Sasuke",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Viego",
+                      "skin":  "Sasuke",
+                      "pasta":  "Viego - Sasuke",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Riven",
+                      "skin":  "Sasuke",
+                      "pasta":  "Riven - Sasuke",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Vi",
+                      "skin":  "Sakura",
+                      "pasta":  "Vi - Sakura",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Talon",
+                      "skin":  "Minato",
+                      "pasta":  "Talon - Minato",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Katarina",
+                      "skin":  "Minato",
+                      "pasta":  "Katarina - Minato",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Swain",
+                      "skin":  "Itachi",
+                      "pasta":  "Swain - Itachi",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Zaahen",
+                      "skin":  "Madara",
+                      "pasta":  "Zaahen - Madara",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Maokai",
+                      "skin":  "Hashirama Senju",
+                      "pasta":  "Maokai - Hashirama Senju",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Tryndamere",
+                      "skin":  "Hidan",
+                      "pasta":  "Tryndamere - Hidan",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Xayah",
+                      "skin":  "Ino Yamanaka",
+                      "pasta":  "Xayah - Ino Yamanaka",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Sett",
+                      "skin":  "Tsunade",
+                      "pasta":  "Sett - Tsunade",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Briar",
+                      "skin":  "Tayuya",
+                      "pasta":  "Briar - Tayuya",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Ambessa",
+                      "skin":  "Kushina Uzumaki",
+                      "pasta":  "Ambessa - Kushina Uzumaki",
+                      "tema":  "Naruto",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Zac",
+                      "skin":  "Majin Super Buu",
+                      "pasta":  "Zac - Majin Super Buu",
+                      "tema":  "Dragon Ball",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Sion",
+                      "skin":  "Vegeta",
+                      "pasta":  "Sion - Vegeta",
+                      "tema":  "Dragon Ball",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Darius",
+                      "skin":  "Vegito Blue",
+                      "pasta":  "Darius - Vegito Blue",
+                      "tema":  "Dragon Ball",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Nasus",
+                      "skin":  "Goku",
+                      "pasta":  "Nasus - Goku",
+                      "tema":  "Dragon Ball",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Lee Sin",
+                      "skin":  "Gogeta Blue",
+                      "pasta":  "Lee Sin - Gogeta Blue",
+                      "tema":  "Dragon Ball",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  null,
+                      "skin":  "Som Dragon Ball",
+                      "pasta":  "Flash - Som Dragon Ball",
+                      "tema":  "Dragon Ball",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Smolder",
+                      "skin":  "Charizard X",
+                      "pasta":  "Smolder - Charizard X",
+                      "tema":  "Pokémon",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Nami",
+                      "skin":  "Magikarp",
+                      "pasta":  "Nami - Magikarp",
+                      "tema":  "Pokémon",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  null,
+                      "skin":  "Pokemon Gen 1",
+                      "pasta":  "Pets de Jungle - Pokemon Gen 1",
+                      "tema":  "Pokémon",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Tahm Kench",
+                      "skin":  "Gengar",
+                      "pasta":  "Tahm Kench - Gengar",
+                      "tema":  "Pokémon",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Varus",
+                      "skin":  "Decidueye",
+                      "pasta":  "Varus - Decidueye",
+                      "tema":  "Pokémon",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Gragas",
+                      "skin":  "Snorlax",
+                      "pasta":  "Gragas - Snorlax",
+                      "tema":  "Pokémon",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Cho\u0027Gath",
+                      "skin":  "Groudon",
+                      "pasta":  "Cho\u0027Gath - Groudon",
+                      "tema":  "Pokémon",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Master Yi",
+                      "skin":  "Zeraora",
+                      "pasta":  "Master Yi - Zeraora",
+                      "tema":  "Pokémon",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Kennen",
+                      "skin":  "Pikachu",
+                      "pasta":  "Kennen - Pikachu",
+                      "tema":  "Pokémon",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Tristana",
+                      "skin":  "Blastoise",
+                      "pasta":  "Tristana - Blastoise",
+                      "tema":  "Pokémon",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Vel\u0027Koz",
+                      "skin":  "Metagross",
+                      "pasta":  "Vel\u0027Koz - Metagross",
+                      "tema":  "Pokémon",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Karma",
+                      "skin":  "Gardevoir",
+                      "pasta":  "Karma - Gardevoir",
+                      "tema":  "Pokémon",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Fiddlesticks",
+                      "skin":  "Enderman",
+                      "pasta":  "Fiddlesticks - Enderman",
+                      "tema":  "Minecraft",
+                      "escolhidoPor":  "Mauro"
+                  },
+                  {
+                      "campeao":  "Lillia",
+                      "skin":  "Truck",
+                      "pasta":  "Lillia - Truck",
+                      "tema":  "Avulsa",
+                      "escolhidoPor":  "Mauro"
+                  }
+              ]
 }

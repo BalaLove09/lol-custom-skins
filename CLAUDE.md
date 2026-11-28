@@ -5,8 +5,12 @@ Pacote compartilhado de skins customizadas (feitas pela comunidade, não oficiai
 ## Estrutura
 - `install.ps1` — script principal (UTF-8 **com BOM**, senão o PowerShell 5.1 quebra os acentos). `install.bat` — chama o `.ps1` com `ExecutionPolicy Bypass`.
 - `web-install.ps1` — entrada do `irm | iex`; deve ficar **só ASCII** (BOM quebra o `iex`). Baixa/atualiza o repo em `%LOCALAPPDATA%\lol-custom-skins\repo` e roda o `install.ps1` de lá.
-- `loadout.json` — lista das skins ATIVAS do grupo: `{ "skins": [ { "campeao", "skin", "pasta", "escolhidoPor" } ] }`. `pasta` = nome exato da subpasta em `skins/`.
-- `skins/<Campeão> - <Skin>/` — um `.fantome` ou `.zip` + `info.json` (`nome`, `campeao`, `autor`, `link`). Pastas começando com `_` (ex.: `_exemplo`) são ignoradas.
+- `loadout.json` — lista das skins ATIVAS do grupo: `{ "skins": [ { "campeao", "skin", "pasta", "tema", "escolhidoPor" } ] }`. `pasta` = nome exato da subpasta em `skins/`.
+- `skins/<Campeão> - <Skin>/` — `info.json` (`nome`, `campeao`, `tipo`, `tema`, `autor`, `link`, `download`, `licenca`, `runeforge{modId,releaseId,versao}`) e, opcionalmente, o `.fantome`/`.zip`. Pastas começando com `_` (ex.: `_exemplo`) são ignoradas.
+- `tipo`: `campeao` | `som` | `outro`. Só `campeao` entra na regra de um mod por campeão (`campeao` fica `null` nos outros).
+- Ordem de busca do arquivo: `skins/<pasta>/*.fantome|zip` > cache `%LOCALAPPDATA%\lol-custom-skins\cache\<pasta>\` > baixar de `download` (salva no cache). Sem nenhum, a skin é pulada e listada no fim como "baixe na mão".
+- RuneForge: o download real é `POST /api/mods/{modId}/releases/{releaseId}/download-link`, que responde 403 para scripts. Não tentar contornar (headers falsos, cookies etc.). Pedir para o usuário baixar no navegador.
+- `loadout.json` → cada entrada tem `campeao`, `skin`, `pasta`, `tema` (Naruto, Dragon Ball, Pokémon, Minecraft, Avulsa), `escolhidoPor`.
 - No PC: CS LOL Manager em `%LOCALAPPDATA%\lol-custom-skins\cslol-manager`; mods extraídos em `...\cslol-manager\installed\<pasta>`; perfil ativo em `...\profiles\<perfil>.profile` (um mod por linha) e `current.profile`; caminho do jogo em `config.ini` (`[General] leaguePath=.../League of Legends/Game`). `%LOCALAPPDATA%\lol-custom-skins\managed.json` = mods que o script gerencia (os do usuário fora dessa lista não são tocados).
 
 ## Comandos (rodar na raiz do repositório)

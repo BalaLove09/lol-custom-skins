@@ -1,0 +1,15 @@
+{
+    "nome":  "Sasuke Kayn Skin",
+    "campeao":  "Kayn",
+    "tipo":  "campeao",
+    "tema":  "Naruto",
+    "autor":  "lkss",
+    "link":  "https://runeforge.dev/mods/sasuke-kayn-skin",
+    "download":  null,
+    "licenca":  "CC-BY-NC-4.0",
+    "runeforge":  {
+                      "modId":  "83492617-748a-4583-ae7f-8a9dc1d9aaeb",
+                      "releaseId":  "8b405846-31ad-405d-9cb6-c80c2fcc7f93",
+                      "versao":  "1.2.0"
+                  }
+}

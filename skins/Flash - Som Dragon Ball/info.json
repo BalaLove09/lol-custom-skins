@@ -1,0 +1,15 @@
+{
+    "nome":  "Dragon Ball Flash Sound",
+    "campeao":  null,
+    "tipo":  "som",
+    "tema":  "Dragon Ball",
+    "autor":  "Pico_Senpai",
+    "link":  "https://runeforge.dev/mods/dragon-ball-flash-sound",
+    "download":  null,
+    "licenca":  "CC-BY-ND-4.0",
+    "runeforge":  {
+                      "modId":  "4d213215-0c80-43fd-a411-b4290734c3a1",
+                      "releaseId":  "5e941ec0-e225-41f8-8b84-975d141608ce",
+                      "versao":  "1.0.1"
+                  }
+}

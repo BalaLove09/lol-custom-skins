@@ -1,0 +1,15 @@
+{
+    "nome":  "Sakura Vi",
+    "campeao":  "Vi",
+    "tipo":  "campeao",
+    "tema":  "Naruto",
+    "autor":  "matth",
+    "link":  "https://runeforge.dev/mods/sakura-vi",
+    "download":  null,
+    "licenca":  "CC-BY-NC-ND-4.0",
+    "runeforge":  {
+                      "modId":  "4bfb2a89-9459-487d-b862-2f8af4c08b4c",
+                      "releaseId":  "abccfdbe-837c-48be-bba2-3fb86efef849",
+                      "versao":  "1.0.1"
+                  }
+}

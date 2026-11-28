@@ -1,0 +1,15 @@
+{
+    "nome":  "Gengar Tahm Kench",
+    "campeao":  "Tahm Kench",
+    "tipo":  "campeao",
+    "tema":  "Pokémon",
+    "autor":  "Nyht",
+    "link":  "https://runeforge.dev/mods/gengar-tahm-kench",
+    "download":  null,
+    "licenca":  "CC-BY-NC-4.0",
+    "runeforge":  {
+                      "modId":  "9edf5c77-840e-46e0-9929-e26cb9265231",
+                      "releaseId":  "220bd878-e068-40d6-a0ac-84e3c72fd817",
+                      "versao":  "1.0.5"
+                  }
+}

@@ -1,0 +1,15 @@
+{
+    "nome":  "Snorlax Gragas",
+    "campeao":  "Gragas",
+    "tipo":  "campeao",
+    "tema":  "Pokémon",
+    "autor":  "Nyht",
+    "link":  "https://runeforge.dev/mods/snorlax-gragas",
+    "download":  null,
+    "licenca":  "CC-BY-NC-4.0",
+    "runeforge":  {
+                      "modId":  "4cc72050-8cac-4340-aa1a-66fc7ac8f32f",
+                      "releaseId":  "2559f9b2-9b57-4ee8-be66-e5cee034ca83",
+                      "versao":  "1.1.3"
+                  }
+}

@@ -1,0 +1,15 @@
+{
+    "nome":  "Itachi Swain",
+    "campeao":  "Swain",
+    "tipo":  "campeao",
+    "tema":  "Naruto",
+    "autor":  "matth",
+    "link":  "https://runeforge.dev/mods/itachi-swain",
+    "download":  null,
+    "licenca":  "CC-BY-NC-ND-4.0",
+    "runeforge":  {
+                      "modId":  "b4ad0ace-edc2-4227-a0ab-7566d18375ba",
+                      "releaseId":  "d40024d5-7f26-488d-8e39-eca882da48ec",
+                      "versao":  "1.0.0"
+                  }
+}

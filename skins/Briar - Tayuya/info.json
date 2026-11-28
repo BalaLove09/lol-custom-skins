@@ -1,0 +1,15 @@
+{
+    "nome":  "Tayuya Briar",
+    "campeao":  "Briar",
+    "tipo":  "campeao",
+    "tema":  "Naruto",
+    "autor":  "matth",
+    "link":  "https://runeforge.dev/mods/tayuya-briar",
+    "download":  null,
+    "licenca":  "CC-BY-NC-ND-4.0",
+    "runeforge":  {
+                      "modId":  "44fbe152-4a7a-46e5-9ca2-ed84352f9f7e",
+                      "releaseId":  "6162cf40-00f1-4708-9eee-7c6f5954c1e0",
+                      "versao":  "1.0.0"
+                  }
+}

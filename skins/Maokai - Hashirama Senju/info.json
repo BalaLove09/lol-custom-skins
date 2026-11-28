@@ -1,0 +1,15 @@
+{
+    "nome":  "Hashirama Senju - Maokai",
+    "campeao":  "Maokai",
+    "tipo":  "campeao",
+    "tema":  "Naruto",
+    "autor":  "Jioubin",
+    "link":  "https://runeforge.dev/mods/hashirama-senju-maokai",
+    "download":  null,
+    "licenca":  "CC-BY-ND-4.0",
+    "runeforge":  {
+                      "modId":  "8699256b-03cd-4198-b1cb-7d7d4dc1d204",
+                      "releaseId":  "2a553243-20b1-4bef-8841-5dcd35d17dd0",
+                      "versao":  "v1.0.0"
+                  }
+}

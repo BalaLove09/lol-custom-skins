@@ -1,0 +1,15 @@
+{
+    "nome":  "Minato Talon",
+    "campeao":  "Talon",
+    "tipo":  "campeao",
+    "tema":  "Naruto",
+    "autor":  "matth",
+    "link":  "https://runeforge.dev/mods/minato-talon",
+    "download":  null,
+    "licenca":  "CC-BY-NC-ND-4.0",
+    "runeforge":  {
+                      "modId":  "78184a71-42c0-40e9-a7d4-79b6f8795663",
+                      "releaseId":  "015fad8f-03a4-4711-9b5b-798ae1276870",
+                      "versao":  "1.0.0"
+                  }
+}

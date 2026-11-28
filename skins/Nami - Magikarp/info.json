@@ -1,0 +1,15 @@
+{
+    "nome":  "Magikarp Nami - Classic \u0026 Modern",
+    "campeao":  "Nami",
+    "tipo":  "campeao",
+    "tema":  "Pokémon",
+    "autor":  "AlexyGalaxy",
+    "link":  "https://runeforge.dev/mods/magikarp-nami-classic-modern",
+    "download":  null,
+    "licenca":  "CC-BY-NC-4.0",
+    "runeforge":  {
+                      "modId":  "a58b4d02-8bf1-4a76-acea-eadf2d8a1fe0",
+                      "releaseId":  "32721eb4-a09c-45c3-ae49-75b388f7c03a",
+                      "versao":  "1.1.0"
+                  }
+}

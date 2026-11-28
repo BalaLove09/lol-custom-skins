@@ -1,0 +1,15 @@
+{
+    "nome":  "Sion Vegeta Dragon Ball Super",
+    "campeao":  "Sion",
+    "tipo":  "campeao",
+    "tema":  "Dragon Ball",
+    "autor":  "sirdy789",
+    "link":  "https://runeforge.dev/mods/sion-vegeta-dragon-ball-super",
+    "download":  null,
+    "licenca":  "CC-BY-NC-SA-4.0",
+    "runeforge":  {
+                      "modId":  "60b178a3-0cad-42a9-9ff0-587035befb8b",
+                      "releaseId":  "e4f80f58-563b-4729-98ea-90ec60deef89",
+                      "versao":  "1.0.0"
+                  }
+}

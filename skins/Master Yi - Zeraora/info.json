@@ -1,0 +1,15 @@
+{
+    "nome":  "Zeraora Master Yi",
+    "campeao":  "Master Yi",
+    "tipo":  "campeao",
+    "tema":  "Pokémon",
+    "autor":  "Nyht",
+    "link":  "https://runeforge.dev/mods/zeraora-master-yi",
+    "download":  null,
+    "licenca":  "CC-BY-4.0",
+    "runeforge":  {
+                      "modId":  "356044a5-2d63-4089-b9af-b63bede9dcb6",
+                      "releaseId":  "951fdf5c-888a-455a-bf7c-ba7981273469",
+                      "versao":  "1.0.1"
+                  }
+}

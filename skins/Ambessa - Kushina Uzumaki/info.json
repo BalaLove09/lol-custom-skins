@@ -1,0 +1,15 @@
+{
+    "nome":  "Ambessa Kushina Uzumaki",
+    "campeao":  "Ambessa",
+    "tipo":  "campeao",
+    "tema":  "Naruto",
+    "autor":  "matth",
+    "link":  "https://runeforge.dev/mods/ambessa-kushina-uzumaki",
+    "download":  null,
+    "licenca":  "CC-BY-NC-ND-4.0",
+    "runeforge":  {
+                      "modId":  "9ea6e02f-8ada-46b8-815e-00052a38c256",
+                      "releaseId":  "f5b14376-ac68-49ff-b47b-322d5f6cd9a2",
+                      "versao":  "1.0.0"
+                  }
+}

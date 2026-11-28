@@ -1,0 +1,15 @@
+{
+    "nome":  "Jungle Pets Pokémon Gen 1",
+    "campeao":  null,
+    "tipo":  "outro",
+    "tema":  "Pokémon",
+    "autor":  "Kingshroud (publicado por RuneforgeRecoveryTeam)",
+    "link":  "https://runeforge.dev/mods/jungle-pets-pokemon-gen-1",
+    "download":  null,
+    "licenca":  "CC-BY-NC-ND-4.0",
+    "runeforge":  {
+                      "modId":  "2fd86eec-0675-4374-aafe-869f2517056a",
+                      "releaseId":  "2b0ecad5-f154-4bce-9fdb-111973eb4f03",
+                      "versao":  "1510.1.1"
+                  }
+}

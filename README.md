@@ -84,12 +84,30 @@ lol-custom-skins/
 
 ```json
 {
-  "nome": "Neon Fox",
-  "campeao": "Ahri",
-  "autor": "NomeDoCriador",
-  "link": "https://link-de-onde-a-skin-foi-baixada"
+  "nome": "Naruto Ezreal",
+  "campeao": "Ezreal",
+  "tipo": "campeao",
+  "tema": "Naruto",
+  "autor": "matth",
+  "link": "https://runeforge.dev/mods/naruto-ezreal",
+  "download": null,
+  "licenca": "CC-BY-NC-ND-4.0"
 }
 ```
+
+- `tipo`: `campeao`, `som` ou `outro` (pets, mapa...). Só `campeao` conta para a regra de uma skin por campeão.
+- `download`: URL direta do arquivo, se existir. O `install.ps1` baixa na hora e guarda em cache (`%LOCALAPPDATA%\lol-custom-skins\cache\<pasta>\`). Com `null`, o arquivo precisa estar em `skins/<pasta>/` ou no cache.
+
+### Skins que precisam ser baixadas na mão
+
+O RuneForge não permite download automático (o link de download é gerado na hora e bloqueia scripts). Por isso as skins do loadout vêm só com o `info.json`. Para cada uma:
+
+1. Rode `.\install.ps1 -List`. As que estão com **(falta arquivo)** precisam ser baixadas.
+2. Abra o `link` do `info.json` e clique em **Download**.
+3. Coloque o `.fantome` em `skins/<pasta>/` (para subir para o grupo) **ou** em `%LOCALAPPDATA%\lol-custom-skins\cache\<pasta>\` (só no seu PC).
+4. Rode o `install.bat` de novo.
+
+Ao instalar, o script lista no final as skins que ainda faltam, com o link de cada uma.
 
 `loadout.json`:
 
@@ -114,7 +132,9 @@ lol-custom-skins/
 5. Teste: `.\install.ps1 -List` e depois `.\install.ps1`.
 6. Faça commit e push (ou mande o arquivo para quem cuida do repositório). Avise o grupo para rodar `-Update`.
 
-Arquivos acima de 100 MB não sobem no GitHub; nesse caso use [Git LFS](https://git-lfs.com/).
+Arquivos acima de 100 MB não sobem no GitHub; nesse caso use [Git LFS](https://git-lfs.com/): `git lfs install` e `git lfs track "skins/<pasta>/*.fantome"` antes do `git add`.
+
+Antes de subir um `.fantome`, confira a licença no `info.json`: a maioria é Creative Commons não comercial (pode compartilhar sem fins lucrativos, dando crédito ao autor). As `-ND` não permitem alterar o arquivo.
 
 ---
 

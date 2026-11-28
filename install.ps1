@@ -43,6 +43,7 @@ $ManagerExe  = Join-Path $ManagerDir 'cslol-manager.exe'
 $InstalledDir = Join-Path $ManagerDir 'installed'
 $ProfilesDir = Join-Path $ManagerDir 'profiles'
 $StateFile   = Join-Path $BaseDir 'managed.json'   # skins instaladas por este script
+$CacheDir    = Join-Path $BaseDir 'cache'          # arquivos baixados (info.json "download")
 $BootstrapRepoDir = Join-Path $BaseDir 'repo'      # usado quando rodado via irm | iex
 
 # ---------------------------------------------------------------------------
@@ -119,16 +120,56 @@ function Get-Skins($root) {
         $file = Get-ChildItem $dir.FullName -File | Where-Object { $_.Extension -in '.fantome', '.zip' } | Select-Object -First 1
         $infoPath = Join-Path $dir.FullName 'info.json'
         $info = if (Test-Path $infoPath) { Get-Content $infoPath -Raw -Encoding UTF8 | ConvertFrom-Json } else { $null }
+        $cached = $null
+        $cacheDir = Join-Path $CacheDir $dir.Name
+        if (-not $file -and (Test-Path $cacheDir)) {
+            $cached = Get-ChildItem $cacheDir -File | Where-Object { $_.Extension -in '.fantome', '.zip' } | Select-Object -First 1
+        }
         $result += [pscustomobject]@{
-            Pasta   = $dir.Name
-            Nome    = if ($info -and $info.nome) { $info.nome } else { $dir.Name }
-            Campeao = if ($info -and $info.campeao) { $info.campeao } else { ($dir.Name -split ' - ')[0] }
-            Autor   = if ($info) { $info.autor } else { '' }
-            Origem  = if ($info) { $info.link } else { '' }
-            Arquivo = if ($file) { $file.FullName } else { $null }
+            Pasta    = $dir.Name
+            Nome     = if ($info -and $info.nome) { $info.nome } else { $dir.Name }
+            Campeao  = if ($info -and $info.campeao) { $info.campeao } else { ($dir.Name -split ' - ')[0] }
+            Tipo     = if ($info -and $info.tipo) { $info.tipo } else { 'campeao' }
+            Autor    = if ($info) { $info.autor } else { '' }
+            Origem   = if ($info) { $info.link } else { '' }
+            Download = if ($info) { $info.download } else { $null }
+            Arquivo  = if ($file) { $file.FullName } elseif ($cached) { $cached.FullName } else { $null }
         }
     }
     return $result
+}
+
+# Garante o arquivo da skin: local em skins/<pasta>/, no cache, ou baixando de info.json "download".
+function Get-SkinFile($s) {
+    if ($s.Arquivo) { return $s.Arquivo }
+    if (-not $s.Download) { return $null }
+    $dir = Join-Path $CacheDir $s.Pasta
+    New-Item -ItemType Directory -Force $dir | Out-Null
+    $name = [IO.Path]::GetFileName(([uri]$s.Download).AbsolutePath)
+    if ($name -notmatch '\.(fantome|zip)$') { $name = "$($s.Pasta).fantome" }
+    $dest = Join-Path $dir $name
+    try {
+        Write-Info "Baixando $($s.Nome)..."
+        Invoke-WebRequest $s.Download -OutFile "$dest.part" -UseBasicParsing
+        Move-Item "$dest.part" $dest -Force
+        $s.Arquivo = $dest
+        return $dest
+    } catch {
+        Remove-Item "$dest.part" -Force -ErrorAction SilentlyContinue
+        Write-Warn "Não consegui baixar '$($s.Pasta)': $($_.Exception.Message)"
+        return $null
+    }
+}
+
+$script:Missing = @()
+function Add-Missing($s) { $script:Missing += $s }
+
+function Show-Missing($root) {
+    if (-not $script:Missing) { return }
+    Write-Step "Skins sem arquivo ($(@($script:Missing).Count)) - baixe na mão"
+    Write-Info 'O site não permite download automático. Para cada uma: abra o link, clique em Download e'
+    Write-Info "coloque o .fantome/.zip em $root\skins\<pasta>\ (ou em $CacheDir\<pasta>\)."
+    foreach ($s in $script:Missing) { Write-Host ("    - {0,-40} {1}" -f $s.Pasta, $s.Origem) -ForegroundColor Yellow }
 }
 
 function Get-Loadout($root) {
@@ -156,7 +197,9 @@ function Resolve-Loadout($root, $skins) {
     foreach ($e in $entries) {
         $s = Find-Skin $skins $e.pasta
         if (-not $s) { Write-Warn "Skin do loadout não encontrada em skins/: '$($e.pasta)' (escolhida por $($e.escolhidoPor))"; continue }
-        if (-not $s.Arquivo) { Write-Warn "'$($s.Pasta)' não tem arquivo .fantome/.zip. Pulando."; continue }
+        if (-not (Get-SkinFile $s)) { Add-Missing $s; continue }
+        # Mods que não são de campeão (som, mapa, pets...) não conflitam por campeão.
+        if ($s.Tipo -ne 'campeao') { $resolved += $s; continue }
         $champ = if ($e.campeao) { $e.campeao } else { $s.Campeao }
         $key = $champ.ToLowerInvariant()
         if ($byChamp.ContainsKey($key)) {
@@ -427,8 +470,9 @@ try {
         foreach ($s in $skins | Sort-Object Campeao, Nome) {
             $e = $loadout | Where-Object { $_.pasta -eq $s.Pasta } | Select-Object -First 1
             $mark = if ($e) { "[LOADOUT - escolhida por $($e.escolhidoPor)]" } else { '' }
-            $warn = if (-not $s.Arquivo) { '(sem arquivo .fantome/.zip!)' } else { '' }
-            Write-Host ("    {0,-14} {1,-30} {2} {3}" -f $s.Campeao, $s.Pasta, $mark, $warn)
+            $warn = if ($s.Arquivo) { '' } elseif ($s.Download) { '(baixa ao instalar)' } else { '(falta arquivo: baixar na mão)' }
+            $champ = if ($s.Tipo -eq 'campeao') { $s.Campeao } else { "($($s.Tipo))" }
+            Write-Host ("    {0,-14} {1,-45} {2} {3}" -f $champ, $s.Pasta, $mark, $warn)
         }
         $missing = @($inLoadout | Where-Object { $_ -notin @($skins.Pasta) })
         foreach ($m in $missing) { Write-Warn "No loadout mas sem pasta em skins/: $m" }
@@ -445,16 +489,18 @@ try {
     if ($Skin) {
         $s = Find-Skin $skins $Skin
         if (-not $s) { throw "Skin '$Skin' não encontrada. Use -List para ver as disponíveis." }
-        if (-not $s.Arquivo) { throw "A skin '$($s.Pasta)' não tem arquivo .fantome/.zip." }
-        $loadout = Resolve-Loadout $repo $skins 6>$null
-        $conflict = $loadout | Where-Object { $_.Campeao -eq $s.Campeao -and $_.Pasta -ne $s.Pasta }
-        if ($conflict) { Write-Warn "O loadout já tem '$($conflict[0].Pasta)' para $($s.Campeao). O jogo só usa um mod por campeão." }
+        if (-not (Get-SkinFile $s)) { Add-Missing $s; Show-Missing $repo; throw "A skin '$($s.Pasta)' ainda não tem arquivo." }
+        if ($s.Tipo -eq 'campeao') {
+            $conflict = @(Get-Loadout $repo | Where-Object { $_.campeao -eq $s.Campeao -and $_.pasta -ne $s.Pasta })
+            if ($conflict) { Write-Warn "O loadout já tem '$($conflict[0].pasta)' para $($s.Campeao). O jogo só usa um mod por campeão." }
+        }
         Sync-Mods @($s) -Additive
     } else {
         $wanted = Resolve-Loadout $repo $skins
         Sync-Mods $wanted -RemoveExtras
     }
 
+    Show-Missing $repo
     Start-Manager
     Write-Host "`n  Pronto!`n" -ForegroundColor Green
 } catch {

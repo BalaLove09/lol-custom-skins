@@ -1,0 +1,15 @@
+{
+    "nome":  "Decidueye Varus ",
+    "campeao":  "Varus",
+    "tipo":  "campeao",
+    "tema":  "Pokémon",
+    "autor":  "Nyht",
+    "link":  "https://runeforge.dev/mods/decidueye-varus",
+    "download":  null,
+    "licenca":  "CC-BY-NC-4.0",
+    "runeforge":  {
+                      "modId":  "ba676975-abaa-4709-b0ea-484c12e855b8",
+                      "releaseId":  "262f645d-6f20-477b-abdc-0ca8b47dbd48",
+                      "versao":  "1.0.5"
+                  }
+}

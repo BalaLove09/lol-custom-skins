@@ -1,0 +1,15 @@
+{
+    "nome":  "Groudon Cho\u0027Gath",
+    "campeao":  "Cho\u0027Gath",
+    "tipo":  "campeao",
+    "tema":  "Pokémon",
+    "autor":  "Nyht",
+    "link":  "https://runeforge.dev/mods/groudon-cho-gath",
+    "download":  null,
+    "licenca":  "CC-BY-NC-4.0",
+    "runeforge":  {
+                      "modId":  "0198be17-31b7-40b0-91ee-efe507066a7f",
+                      "releaseId":  "552073a3-a8e9-48c7-8edb-5cd21316bf31",
+                      "versao":  "1.1.3"
+                  }
+}

@@ -1,0 +1,15 @@
+{
+    "nome":  "Majin Super Buu Zac",
+    "campeao":  "Zac",
+    "tipo":  "campeao",
+    "tema":  "Dragon Ball",
+    "autor":  "azerkan67",
+    "link":  "https://runeforge.dev/mods/majin-super-buu-zac",
+    "download":  null,
+    "licenca":  "CC-BY-NC-4.0",
+    "runeforge":  {
+                      "modId":  "d9309076-dc54-4192-a7ee-a11493778683",
+                      "releaseId":  "58f73055-f099-4327-be28-655657ae4884",
+                      "versao":  "2.0.0"
+                  }
+}

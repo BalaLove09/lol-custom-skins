@@ -1,0 +1,15 @@
+{
+    "nome":  "Minato Katarina",
+    "campeao":  "Katarina",
+    "tipo":  "campeao",
+    "tema":  "Naruto",
+    "autor":  "matth",
+    "link":  "https://runeforge.dev/mods/minato-katarina",
+    "download":  null,
+    "licenca":  "CC-BY-ND-4.0",
+    "runeforge":  {
+                      "modId":  "d9bf6e38-9345-457f-a6f1-363e5e9442c0",
+                      "releaseId":  "29da3a03-65ec-491a-8552-fa3970474ce9",
+                      "versao":  "1.0.0"
+                  }
+}

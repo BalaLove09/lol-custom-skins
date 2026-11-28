@@ -1,0 +1,15 @@
+{
+    "nome":  "The Enderman (Fiddlesticks)",
+    "campeao":  "Fiddlesticks",
+    "tipo":  "campeao",
+    "tema":  "Minecraft",
+    "autor":  "Sauronkaiser",
+    "link":  "https://runeforge.dev/mods/the-enderman-fiddlesticks",
+    "download":  null,
+    "licenca":  "CC-BY-NC-SA-4.0",
+    "runeforge":  {
+                      "modId":  "21b890c0-ee96-4170-bbb9-99a61ac3e78c",
+                      "releaseId":  "04fe6bfa-4d6b-49d4-bfd9-2c9ba55ffbb6",
+                      "versao":  "1.9.0"
+                  }
+}

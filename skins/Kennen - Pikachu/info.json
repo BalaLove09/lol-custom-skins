@@ -1,0 +1,15 @@
+{
+    "nome":  "Pikachu Kennen",
+    "campeao":  "Kennen",
+    "tipo":  "campeao",
+    "tema":  "Pokémon",
+    "autor":  "Nyht",
+    "link":  "https://runeforge.dev/mods/pikachu-kennen",
+    "download":  null,
+    "licenca":  "CC-BY-NC-4.0",
+    "runeforge":  {
+                      "modId":  "81e2ff21-2c30-4369-b9ab-91f3125cc15b",
+                      "releaseId":  "230c3b68-64d5-48e8-be1f-9ce6f44415f1",
+                      "versao":  "1.2.1"
+                  }
+}

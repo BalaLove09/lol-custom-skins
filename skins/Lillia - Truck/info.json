@@ -1,0 +1,15 @@
+{
+    "nome":  "Truck Lillia",
+    "campeao":  "Lillia",
+    "tipo":  "campeao",
+    "tema":  "Avulsa",
+    "autor":  "budlibu500",
+    "link":  "https://runeforge.dev/mods/truck-lillia",
+    "download":  null,
+    "licenca":  "Don\u0027t Be a Dick License",
+    "runeforge":  {
+                      "modId":  "c6770519-cbf8-407d-a623-72975e524330",
+                      "releaseId":  "85d86a60-4b97-4faf-b967-1b311d751243",
+                      "versao":  "1.0.0"
+                  }
+}

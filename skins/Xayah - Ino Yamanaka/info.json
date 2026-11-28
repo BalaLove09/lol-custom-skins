@@ -1,0 +1,15 @@
+{
+    "nome":  "Ino Yamanaka Xayah",
+    "campeao":  "Xayah",
+    "tipo":  "campeao",
+    "tema":  "Naruto",
+    "autor":  "matth",
+    "link":  "https://runeforge.dev/mods/ino-yamanaka-xayah",
+    "download":  null,
+    "licenca":  "CC-BY-NC-ND-4.0",
+    "runeforge":  {
+                      "modId":  "0b0edd97-f678-4c3e-be65-b40527548ed8",
+                      "releaseId":  "6e27f468-0cb6-45a6-8398-80cd676d80bf",
+                      "versao":  "1.0.1"
+                  }
+}

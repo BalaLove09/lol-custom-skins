@@ -1,0 +1,15 @@
+{
+    "nome":  "Gogeta Blue (Lee Sin)",
+    "campeao":  "Lee Sin",
+    "tipo":  "campeao",
+    "tema":  "Dragon Ball",
+    "autor":  "Instinct",
+    "link":  "https://runeforge.dev/mods/gogeta-blue-lee-sin",
+    "download":  null,
+    "licenca":  "CC-BY-NC-4.0",
+    "runeforge":  {
+                      "modId":  "b2974965-ef0d-4900-88db-84bfb9dae03f",
+                      "releaseId":  "20f47fa2-2493-4c4a-9365-21db44f5de92",
+                      "versao":  "1.0.1"
+                  }
+}

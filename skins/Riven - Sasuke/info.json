@@ -1,0 +1,15 @@
+{
+    "nome":  "Riven Sasuke",
+    "campeao":  "Riven",
+    "tipo":  "campeao",
+    "tema":  "Naruto",
+    "autor":  "matth",
+    "link":  "https://runeforge.dev/mods/riven-sasuke",
+    "download":  null,
+    "licenca":  "CC-BY-NC-ND-4.0",
+    "runeforge":  {
+                      "modId":  "ca1fe2d4-cd00-4f1f-bfee-4fae457e8fc2",
+                      "releaseId":  "d2f4c554-3f2b-418f-8ac5-3848bf19254e",
+                      "versao":  "1.0.4"
+                  }
+}

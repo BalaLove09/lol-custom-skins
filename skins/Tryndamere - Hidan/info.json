@@ -1,0 +1,15 @@
+{
+    "nome":  "Uchiha Hidan Tryndamere - Classic \u0026 Modern",
+    "campeao":  "Tryndamere",
+    "tipo":  "campeao",
+    "tema":  "Naruto",
+    "autor":  "AlexyGalaxy",
+    "link":  "https://runeforge.dev/mods/uchiha-hidan-tryndamere-classic-modern",
+    "download":  null,
+    "licenca":  "CC-BY-NC-4.0",
+    "runeforge":  {
+                      "modId":  "61943776-bf04-4765-b062-647ef4f76e52",
+                      "releaseId":  "e79de154-1998-4fce-b471-46c893d5e1a9",
+                      "versao":  "v1.1.0"
+                  }
+}
