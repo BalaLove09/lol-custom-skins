@@ -1,0 +1,140 @@
+# lol-custom-skins
+
+Pacote de **skins customizadas do League of Legends** do nosso grupo de amigos. As skins são feitas pela comunidade (não são oficiais) e são instaladas com o [CS LOL Manager](https://github.com/LeagueToolkit/cslol-manager).
+
+A ideia é ser um **pacote compartilhado**: todo mundo instala o mesmo `loadout.json`, então todos ficam com as mesmas skins ativas e conseguem ver as skins uns dos outros na partida.
+
+> ## ⚠️ Aviso importante
+> Skins customizadas **não são oficiais nem suportadas pela Riot Games**. Modificar arquivos do jogo vai contra os Termos de Serviço e **existe risco** (inclusive de punição na conta), mesmo que o CS LOL Manager seja usado há anos pela comunidade. Patches do jogo podem quebrar as skins até elas serem atualizadas. **Use por sua conta e risco.** Só instale mods de fontes em que você confia.
+>
+> As skins customizadas só aparecem **para quem também tem o mod instalado**. Os outros jogadores veem a skin normal.
+
+---
+
+## Instalação rápida (sem baixar nada antes)
+
+Abra o **PowerShell** (aperte `Win`, digite `PowerShell`, Enter) e cole:
+
+```powershell
+irm https://raw.githubusercontent.com/BalaLove09/lol-custom-skins/main/web-install.ps1 | iex
+```
+
+Isso baixa o CS LOL Manager, o pacote de skins, instala tudo do loadout e abre o programa.
+
+Com opções (ex.: listar as skins):
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/BalaLove09/lol-custom-skins/main/web-install.ps1))) -List
+```
+
+---
+
+## Passo a passo para leigos
+
+1. **Baixe o pacote**: nesta página, clique no botão verde **Code** > **Download ZIP**.
+2. **Extraia** o ZIP (botão direito > *Extrair tudo...*) em qualquer lugar, por exemplo na Área de Trabalho.
+3. Abra a pasta extraída e dê **dois cliques em `install.bat`**.
+   - Se aparecer a tela azul "O Windows protegeu o computador", clique em **Mais informações** > **Executar assim mesmo**.
+   - Se o antivírus reclamar do CS LOL Manager, é comum com programas de mod; libere se confiar.
+4. O script vai:
+   - baixar a versão mais nova do CS LOL Manager em `%LOCALAPPDATA%\lol-custom-skins`;
+   - achar o seu League of Legends (se não achar, ele pergunta a pasta — normalmente `C:\Riot Games\League of Legends`);
+   - instalar e ativar todas as skins do grupo;
+   - abrir o CS LOL Manager.
+5. No CS LOL Manager, confira se as skins estão marcadas e clique em **Run**.
+6. Deixe o CS LOL Manager **aberto** e jogue normalmente. Feche-o depois de jogar, se quiser.
+
+**Quando o grupo mudar as skins**, rode de novo o `install.bat` (se baixou o ZIP, baixe de novo) ou use `install.ps1 -Update` se clonou com git.
+
+---
+
+## Comandos
+
+Na pasta do repositório, no PowerShell:
+
+| Comando | O que faz |
+|---|---|
+| `.\install.bat` ou `.\install.ps1` | Instala e ativa **todo o loadout** |
+| `.\install.ps1 -Skin "Ahri - Neon Fox"` | Instala e ativa só uma skin de `skins/` |
+| `.\install.ps1 -List` | Lista as skins disponíveis e quais estão no loadout |
+| `.\install.ps1 -Update` | `git pull` + instala as novas e **remove as que saíram do loadout** (deixa todos os PCs iguais) |
+| `.\install.ps1 -NoLaunch` | Não abre o CS LOL Manager no final |
+
+Se o PowerShell bloquear o `.ps1`, use: `powershell -ExecutionPolicy Bypass -File .\install.ps1 -List`
+
+Mods que você instalou por conta própria no CS LOL Manager **não são apagados** pelo `-Update`; o script só mexe nas skins do grupo.
+
+---
+
+## Estrutura
+
+```
+lol-custom-skins/
+├── install.ps1        # script principal
+├── install.bat        # dois cliques
+├── web-install.ps1    # usado pelo "irm | iex" (baixa o pacote e chama o install.ps1)
+├── loadout.json       # skins ATIVAS do grupo
+└── skins/
+    └── Ahri - Neon Fox/
+        ├── Ahri - Neon Fox.fantome   (ou .zip)
+        └── info.json
+```
+
+`info.json`:
+
+```json
+{
+  "nome": "Neon Fox",
+  "campeao": "Ahri",
+  "autor": "NomeDoCriador",
+  "link": "https://link-de-onde-a-skin-foi-baixada"
+}
+```
+
+`loadout.json`:
+
+```json
+{
+  "skins": [
+    { "campeao": "Ahri", "skin": "Neon Fox", "pasta": "Ahri - Neon Fox", "escolhidoPor": "Fulano" }
+  ]
+}
+```
+
+> **Uma skin por campeão.** O jogo só aceita um mod por campeão. Se o loadout tiver duas skins para o mesmo campeão, o script avisa e usa só a primeira.
+
+---
+
+## Como adicionar uma skin nova
+
+1. Baixe a skin (`.fantome` ou `.zip`) de uma fonte confiável da comunidade.
+2. Crie a pasta `skins/<Campeão> - <Nome da skin>/` e coloque o arquivo dentro.
+3. Crie o `info.json` nessa pasta (copie de `skins/_exemplo/info.json`) com nome, campeão, autor e link de origem — dê crédito a quem fez.
+4. Adicione a skin no `loadout.json` com o seu nome em `escolhidoPor`. Confira se ninguém já escolheu skin para o mesmo campeão.
+5. Teste: `.\install.ps1 -List` e depois `.\install.ps1`.
+6. Faça commit e push (ou mande o arquivo para quem cuida do repositório). Avise o grupo para rodar `-Update`.
+
+Arquivos acima de 100 MB não sobem no GitHub; nesse caso use [Git LFS](https://git-lfs.com/).
+
+---
+
+## Para quem usa Claude Code
+
+Se você usa o [Claude Code](https://claude.com/claude-code), não precisa decorar nada. Basta pedir:
+
+> instala o repositório lol-custom-skins e coloca a skin X
+
+O Claude clona o repositório, lê o `CLAUDE.md` (que explica como tudo funciona aqui) e roda os comandos certos. Outros pedidos que funcionam:
+
+- "lista as skins do lol-custom-skins"
+- "atualiza as skins do grupo"
+- "adiciona essa skin (arquivo .fantome) ao loadout no meu nome"
+
+---
+
+## Créditos
+
+- [CS LOL Manager](https://github.com/LeagueToolkit/cslol-manager) — LeagueToolkit.
+- Cada skin tem o autor e o link de origem no seu `info.json`.
+
+Este projeto não é afiliado à Riot Games. League of Legends é marca registrada da Riot Games, Inc.

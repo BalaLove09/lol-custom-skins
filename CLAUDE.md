@@ -1,0 +1,35 @@
+# lol-custom-skins — instruções para o Claude Code
+
+Pacote compartilhado de skins customizadas (feitas pela comunidade, não oficiais) do League of Legends para um grupo de amigos, instaladas via CS LOL Manager (https://github.com/LeagueToolkit/cslol-manager). Só Windows. Responder ao usuário em português.
+
+## Estrutura
+- `install.ps1` — script principal (UTF-8 **com BOM**, senão o PowerShell 5.1 quebra os acentos). `install.bat` — chama o `.ps1` com `ExecutionPolicy Bypass`.
+- `web-install.ps1` — entrada do `irm | iex`; deve ficar **só ASCII** (BOM quebra o `iex`). Baixa/atualiza o repo em `%LOCALAPPDATA%\lol-custom-skins\repo` e roda o `install.ps1` de lá.
+- `loadout.json` — lista das skins ATIVAS do grupo: `{ "skins": [ { "campeao", "skin", "pasta", "escolhidoPor" } ] }`. `pasta` = nome exato da subpasta em `skins/`.
+- `skins/<Campeão> - <Skin>/` — um `.fantome` ou `.zip` + `info.json` (`nome`, `campeao`, `autor`, `link`). Pastas começando com `_` (ex.: `_exemplo`) são ignoradas.
+- No PC: CS LOL Manager em `%LOCALAPPDATA%\lol-custom-skins\cslol-manager`; mods extraídos em `...\cslol-manager\installed\<pasta>`; perfil ativo em `...\profiles\<perfil>.profile` (um mod por linha) e `current.profile`; caminho do jogo em `config.ini` (`[General] leaguePath=.../League of Legends/Game`). `%LOCALAPPDATA%\lol-custom-skins\managed.json` = mods que o script gerencia (os do usuário fora dessa lista não são tocados).
+
+## Comandos (rodar na raiz do repositório)
+- Instalar todo o loadout: `powershell -ExecutionPolicy Bypass -File .\install.ps1`
+- Instalar uma skin: `powershell -ExecutionPolicy Bypass -File .\install.ps1 -Skin "<pasta ou nome>"`
+- Listar: `powershell -ExecutionPolicy Bypass -File .\install.ps1 -List`
+- Atualizar (git pull + sincroniza, removendo o que saiu do loadout): `... -Update`
+- `-NoLaunch` evita abrir o CS LOL Manager no final (útil para testes).
+- Sem clone: `irm https://raw.githubusercontent.com/BalaLove09/lol-custom-skins/main/web-install.ps1 | iex` (baixa o repo em `%LOCALAPPDATA%\lol-custom-skins\repo`).
+
+## Pedido "instala o repositório lol-custom-skins e coloca a skin X"
+1. Se não houver clone: `git clone https://github.com/BalaLove09/lol-custom-skins.git` e entrar na pasta (ou usar o `irm | iex`).
+2. Rodar `-List` e achar X. Se X estiver em `skins/`, rodar `-Skin "X"`. Se o usuário quiser que todo o grupo tenha X, seguir "Adicionar skin" abaixo.
+3. Se X não existir no repositório, pedir ao usuário o arquivo `.fantome`/`.zip` (ou link). Não baixar mods de sites desconhecidos sem o usuário confirmar a fonte.
+
+## Adicionar skin ao grupo
+1. Criar `skins/<Campeão> - <Skin>/` com o arquivo `.fantome`/`.zip` e o `info.json`.
+2. Adicionar a entrada em `loadout.json`. Se já houver skin do mesmo campeão, avisar: o jogo só aceita um mod por campeão — perguntar qual fica.
+3. Rodar `-List` para validar, depois `install.ps1` para testar.
+4. Commit e push só com confirmação do usuário. Arquivos > 100 MB não sobem no GitHub (sugerir Git LFS).
+
+## Regras
+- Nunca editar arquivos dentro de `cslol-manager/` além de `installed/`, `profiles/`, `current.profile` e `leaguePath` no `config.ini`.
+- O CS LOL Manager precisa estar fechado ao mudar perfil (o script fecha sozinho).
+- Sempre lembrar o usuário de clicar em "Run" no CS LOL Manager antes da partida.
+- Skins customizadas não são suportadas pela Riot; não prometer que é livre de risco.

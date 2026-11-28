@@ -1,0 +1,29 @@
+# Windows
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Temporários
+*.tmp
+*.log
+tmp/
+temp/
+
+# Binários do CS LOL Manager (são baixados pelo install.ps1, não versionar)
+cslol-manager/
+cslol-manager*.exe
+cslol-manager*.tar.xz
+
+# Mods já extraídos (versionar só o .fantome/.zip dentro de skins/)
+installed/
+profiles/
+**/WAD/
+**/META/
+
+# Configuração local do Claude Code
+.claude/settings.local.json
