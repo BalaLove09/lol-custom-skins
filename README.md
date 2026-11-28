@@ -41,7 +41,9 @@ Com opções (ex.: listar as skins):
    - achar o seu League of Legends (se não achar, ele pergunta a pasta — normalmente `C:\Riot Games\League of Legends`);
    - instalar e ativar todas as skins do grupo;
    - abrir o CS LOL Manager.
-5. No CS LOL Manager, confira se as skins estão marcadas e clique em **Run**.
+   - criar o atalho **CustomSkin for LoL** na Área de Trabalho (é o CS LOL Manager).
+5. No CS LOL Manager, confira se as skins estão marcadas e clique em **Run** (▶ no canto superior direito).
+   - Nas próximas vezes, é só abrir pelo atalho **CustomSkin for LoL** (um duplo clique só; se aparecer o erro "Acquire lock", ele já está aberto).
 6. Deixe o CS LOL Manager **aberto** e jogue normalmente. Feche-o depois de jogar, se quiser.
 
 **Quando o grupo mudar as skins**, rode de novo o `install.bat` (se baixou o ZIP, baixe de novo) ou use `install.ps1 -Update` se clonou com git.

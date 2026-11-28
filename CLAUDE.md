@@ -39,6 +39,10 @@ Pacote compartilhado de skins customizadas (feitas pela comunidade, não oficiai
 - Não editar `.fantome` com licença `-ND` (não pode redistribuir alterado). Se editar outro, registrar em `info.json` no campo `modificado`.
 - Conflitos conhecidos (assets reais, remover quebra uma das skins): Nasus×Sion (24 arquivos), Riven×Zaahen (9, `riven/skins/skin23`), Kennen×Viego (2, texturas do Kennen), Swain×Ambessa (1, `shared/particles/defaultfalloff.dds`).
 
+## Atalho
+- `install.ps1` (`New-DesktopShortcut`) cria/corrige `CustomSkin for LoL.lnk` na Área de Trabalho (`[Environment]::GetFolderPath('Desktop')`) apontando para `cslol-manager.exe`. "CustomSkin for LoL" é o título da janela do CS LOL Manager.
+- Erro "Acquire lock" = já existe outra instância aberta (lockfile em `cslol-manager\`). Fechar a duplicada.
+
 ## Regras
 - Nunca editar arquivos dentro de `cslol-manager/` além de `installed/`, `profiles/`, `current.profile` e `leaguePath` no `config.ini`.
 - O CS LOL Manager precisa estar fechado ao mudar perfil (o script fecha sozinho).

@@ -499,6 +499,24 @@ function Test-ModConflicts($mods) {
     return $active.ToArray()
 }
 
+function New-DesktopShortcut {
+    try {
+        $desk = [Environment]::GetFolderPath('Desktop')   # funciona também com Área de Trabalho no OneDrive
+        $lnk = Join-Path $desk 'CustomSkin for LoL.lnk'
+        $shell = New-Object -ComObject WScript.Shell
+        $s = $shell.CreateShortcut($lnk)
+        if ((Test-Path $lnk) -and $s.TargetPath -eq $ManagerExe) { return }
+        $s.TargetPath = $ManagerExe
+        $s.WorkingDirectory = $ManagerDir
+        $s.IconLocation = "$ManagerExe,0"
+        $s.Description = 'CS LOL Manager - skins do grupo (lol-custom-skins)'
+        $s.Save()
+        Write-Ok "Atalho 'CustomSkin for LoL' criado na Área de Trabalho."
+    } catch {
+        Write-Warn "Não consegui criar o atalho na Área de Trabalho: $($_.Exception.Message)"
+    }
+}
+
 function Start-Manager {
     if ($NoLaunch) { return }
     Write-Step 'Abrindo o CS LOL Manager'
@@ -540,6 +558,7 @@ try {
     if ($Update) { Update-Repo $repo }
 
     Install-Manager
+    New-DesktopShortcut
     $game = Find-LeagueDir
     $script:GameDir = $game
     Set-LeaguePath $game
