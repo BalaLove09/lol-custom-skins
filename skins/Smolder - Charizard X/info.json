@@ -11,5 +11,7 @@
                       "modId":  "17b5759a-4668-4f47-9984-33b8fa96011b",
                       "releaseId":  "8fbbfd38-1fed-4c1d-b7b4-f7b013d14f67",
                       "versao":  "2.1.1"
-                  }
+                  },
+    "modificado":  "Removido WAD/\u003ccampeao\u003e.wad.client/files.txt (hash 0b8d1deef083d0a9): lista de nomes deixada pela ferramenta do autor, não usada pelo jogo. Conflitava entre 6 mods no CS LOL Manager.",
+    "arquivo":  "charizard-smolder-x_2.1.1.fantome"
 }

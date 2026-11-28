@@ -11,5 +11,7 @@
                       "modId":  "8e7d9ca6-8383-4603-abb1-b8338b19a332",
                       "releaseId":  "0c03dd0e-3e86-4911-aab1-b6c6a5d61233",
                       "versao":  "1.0.6"
-                  }
+                  },
+    "modificado":  "Removido WAD/\u003ccampeao\u003e.wad.client/files.txt (hash 0b8d1deef083d0a9): lista de nomes deixada pela ferramenta do autor, não usada pelo jogo. Conflitava entre 6 mods no CS LOL Manager.",
+    "arquivo":  "gardevoir-karma_1.0.6.fantome"
 }

@@ -445,8 +445,58 @@ function Sync-Mods($wanted, [switch]$RemoveExtras, [switch]$Additive) {
     } else {
         $groupActive = $wantedNames
     }
+    $groupActive = @($groupActive | Select-Object -Unique)
+    $ok = @(Test-ModConflicts (@($personal) + @($groupActive)))
+    $groupActive = @($groupActive | Where-Object { $_ -in $ok })
+    $personal = @($personal | Where-Object { $_ -in $ok })
     Set-ProfileMods $profileName (@($personal) + @($groupActive))
-    Write-Ok "Perfil '$profileName' com $(@($groupActive | Sort-Object -Unique).Count) skin(s) do grupo ativada(s)."
+    Write-Ok "Perfil '$profileName' com $($groupActive.Count) skin(s) do grupo ativada(s)."
+}
+
+function Get-HashPath($hash) {
+    $dict = Join-Path $ManagerDir 'cslol-tools\hashes.game.txt'
+    if (-not (Test-Path $dict)) { return $null }
+    $key = $hash.ToLower().PadLeft(16, '0') + ' '
+    foreach ($line in [IO.File]::ReadLines($dict)) { if ($line.StartsWith($key)) { return $line.Substring(17) } }
+    return $null
+}
+
+# Testa conflitos de ARQUIVO entre os mods com o próprio mod-tools do CS LOL Manager
+# (mesma regra do botão Run: dois mods com o mesmo arquivo e conteúdo diferente).
+# Quando dois brigam, avisa e desativa o que vem depois na lista (ordem do loadout.json).
+function Test-ModConflicts($mods) {
+    $tool = Join-Path $ManagerDir 'cslol-tools\mod-tools.exe'
+    if (-not $mods -or -not (Test-Path $tool) -or -not $script:GameDir) { return $mods }
+    Write-Step 'Testando conflitos de arquivo entre os mods'
+    $ErrorActionPreference = 'Continue'   # stderr do mod-tools não deve virar exceção
+    $active =[Collections.Generic.List[string]]::new()
+    foreach ($m in $mods) { $active.Add($m) }
+    $tmp = Join-Path ([IO.Path]::GetTempPath()) ("lcs-overlay-" + [guid]::NewGuid())
+    try {
+        for ($round = 0; $round -lt 50 -and $active.Count -gt 0; $round++) {
+            $out = "`n" | & $tool mkoverlay $InstalledDir $tmp "--game:$($script:GameDir -replace '\\', '/')" "--mods:$($active -join '/')" --noTFT 2>&1 | ForEach-Object { "$_" }
+            if ($LASTEXITCODE -eq 0) { break }
+            $hash = ($out | Select-String 'Conflicting file: 0x([0-9a-fA-F]+)' | Select-Object -Last 1).Matches.Groups[1].Value
+            $a = ($out | Select-String '^\s*this->name = (.+)$' | Select-Object -Last 1).Matches.Groups[1].Value
+            $b = ($out | Select-String '^\s*other\.name = (.+)$' | Select-Object -Last 1).Matches.Groups[1].Value
+            if (-not $hash -or -not $a -or -not $b -or -not $active.Contains($a) -or -not $active.Contains($b)) {
+                Write-Warn 'Não consegui testar os conflitos (mod-tools falhou). Ativando sem teste.'
+                Write-Info (($out | Select-String 'error' | Select-Object -Last 1) -as [string])
+                break
+            }
+            $loser = if ($active.IndexOf($a) -gt $active.IndexOf($b)) { $a } else { $b }
+            $winner = if ($loser -eq $a) { $b } else { $a }
+            $path = Get-HashPath $hash
+            $desc = if ($path) { $path } else { "0x$hash (nome desconhecido)" }
+            Write-Warn "'$winner' e '$loser' brigam pelo arquivo $desc. Desativando '$loser'."
+            [void]$active.Remove($loser)
+            Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+        }
+        if ($active.Count -eq @($mods).Count) { Write-Ok 'Nenhum conflito de arquivo.' }
+    } finally {
+        Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    return $active.ToArray()
 }
 
 function Start-Manager {
@@ -491,6 +541,7 @@ try {
 
     Install-Manager
     $game = Find-LeagueDir
+    $script:GameDir = $game
     Set-LeaguePath $game
 
     $skins = Get-Skins $repo

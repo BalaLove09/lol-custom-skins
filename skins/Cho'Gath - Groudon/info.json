@@ -11,5 +11,7 @@
                       "modId":  "0198be17-31b7-40b0-91ee-efe507066a7f",
                       "releaseId":  "552073a3-a8e9-48c7-8edb-5cd21316bf31",
                       "versao":  "1.1.3"
-                  }
+                  },
+    "modificado":  "Removido WAD/\u003ccampeao\u003e.wad.client/files.txt (hash 0b8d1deef083d0a9): lista de nomes deixada pela ferramenta do autor, não usada pelo jogo. Conflitava entre 6 mods no CS LOL Manager.",
+    "arquivo":  "groudon-cho-gath_1.1.3.fantome"
 }

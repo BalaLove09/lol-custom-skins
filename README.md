@@ -120,6 +120,8 @@ Ao instalar, o script lista no final as skins que ainda faltam, com o link de ca
 ```
 
 > **Uma skin por campeão.** O jogo só aceita um mod por campeão. Se o loadout tiver duas skins para o mesmo campeão, o script avisa e usa só a primeira.
+>
+> **Conflito de arquivo.** Alguns mods usam o mesmo arquivo com conteúdo diferente (o CS LOL Manager mostra `Conflicting file`). Antes de ativar, o script testa isso com a ferramenta do próprio CS LOL Manager, avisa quais mods brigam e desativa o que vem depois no `loadout.json`.
 
 ---
 

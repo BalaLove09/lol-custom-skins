@@ -33,6 +33,12 @@ Pacote compartilhado de skins customizadas (feitas pela comunidade, não oficiai
 3. Rodar `-List` para validar, depois `install.ps1` para testar.
 4. Commit e push só com confirmação do usuário. Arquivos > 100 MB não sobem no GitHub (sugerir Git LFS).
 
+## Conflitos de arquivo
+- Além de "um mod por campeão", dois mods não podem ter o mesmo arquivo (path hash) com conteúdo diferente: o CS LOL Manager dá `Conflicting file: 0x...`. Arquivo idêntico não conflita.
+- O `install.ps1` (`Test-ModConflicts`) roda `cslol-tools\mod-tools.exe mkoverlay` antes de ativar; em conflito, avisa o par e o arquivo (nome via `cslol-tools\hashes.game.txt`) e desativa o mod que vem depois no `loadout.json`. Repete até passar.
+- Não editar `.fantome` com licença `-ND` (não pode redistribuir alterado). Se editar outro, registrar em `info.json` no campo `modificado`.
+- Conflitos conhecidos (assets reais, remover quebra uma das skins): Nasus×Sion (24 arquivos), Riven×Zaahen (9, `riven/skins/skin23`), Kennen×Viego (2, texturas do Kennen), Swain×Ambessa (1, `shared/particles/defaultfalloff.dds`).
+
 ## Regras
 - Nunca editar arquivos dentro de `cslol-manager/` além de `installed/`, `profiles/`, `current.profile` e `leaguePath` no `config.ini`.
 - O CS LOL Manager precisa estar fechado ao mudar perfil (o script fecha sozinho).

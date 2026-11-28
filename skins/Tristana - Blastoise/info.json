@@ -11,5 +11,7 @@
                       "modId":  "85b1bb36-922e-45f4-85b8-c130a6189eb9",
                       "releaseId":  "ba3424d6-d55f-4f20-94ae-52a9d3446e25",
                       "versao":  "1.0.7"
-                  }
+                  },
+    "modificado":  "Removido WAD/\u003ccampeao\u003e.wad.client/files.txt (hash 0b8d1deef083d0a9): lista de nomes deixada pela ferramenta do autor, não usada pelo jogo. Conflitava entre 6 mods no CS LOL Manager.",
+    "arquivo":  "blastoise-tristana_1.0.7.fantome"
 }

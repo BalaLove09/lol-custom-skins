@@ -11,5 +11,7 @@
                       "modId":  "356044a5-2d63-4089-b9af-b63bede9dcb6",
                       "releaseId":  "951fdf5c-888a-455a-bf7c-ba7981273469",
                       "versao":  "1.0.1"
-                  }
+                  },
+    "modificado":  "Removido WAD/\u003ccampeao\u003e.wad.client/files.txt (hash 0b8d1deef083d0a9): lista de nomes deixada pela ferramenta do autor, não usada pelo jogo. Conflitava entre 6 mods no CS LOL Manager.",
+    "arquivo":  "zeraora-master-yi_1.0.1.fantome"
 }
