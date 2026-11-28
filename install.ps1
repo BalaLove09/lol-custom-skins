@@ -120,6 +120,14 @@ function Get-Skins($root) {
         $file = Get-ChildItem $dir.FullName -File | Where-Object { $_.Extension -in '.fantome', '.zip' } | Select-Object -First 1
         $infoPath = Join-Path $dir.FullName 'info.json'
         $info = if (Test-Path $infoPath) { Get-Content $infoPath -Raw -Encoding UTF8 | ConvertFrom-Json } else { $null }
+        $download = if ($info) { $info.download } else { $null }
+        # Arquivo grande no Git LFS sem o LFS instalado: vem só um "ponteiro" de texto.
+        # Nesse caso baixa o arquivo real do GitHub (media.githubusercontent.com) para o cache.
+        if ($file -and $file.Length -lt 1024 -and (Get-Content $file.FullName -TotalCount 1) -like 'version https://git-lfs*') {
+            $rel = "skins/$($dir.Name)/$($file.Name)"
+            $download = "https://media.githubusercontent.com/media/$RepoOwner/$RepoName/$RepoBranch/" + (($rel -split '/' | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/')
+            $file = $null
+        }
         $cached = $null
         $cacheDir = Join-Path $CacheDir $dir.Name
         if (-not $file -and (Test-Path $cacheDir)) {
@@ -132,7 +140,7 @@ function Get-Skins($root) {
             Tipo     = if ($info -and $info.tipo) { $info.tipo } else { 'campeao' }
             Autor    = if ($info) { $info.autor } else { '' }
             Origem   = if ($info) { $info.link } else { '' }
-            Download = if ($info) { $info.download } else { $null }
+            Download = $download
             Arquivo  = if ($file) { $file.FullName } elseif ($cached) { $cached.FullName } else { $null }
         }
     }
@@ -145,7 +153,7 @@ function Get-SkinFile($s) {
     if (-not $s.Download) { return $null }
     $dir = Join-Path $CacheDir $s.Pasta
     New-Item -ItemType Directory -Force $dir | Out-Null
-    $name = [IO.Path]::GetFileName(([uri]$s.Download).AbsolutePath)
+    $name = [uri]::UnescapeDataString([IO.Path]::GetFileName(([uri]$s.Download).AbsolutePath))
     if ($name -notmatch '\.(fantome|zip)$') { $name = "$($s.Pasta).fantome" }
     $dest = Join-Path $dir $name
     try {
